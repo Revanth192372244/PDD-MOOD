@@ -90,8 +90,46 @@ def add_banner(ws, title: str, subtitle: str):
     ws.row_dimensions[2].height = 18
 
 
+def _missing_suite(suite_name: str, case_id: str, module: str, reason: str) -> dict:
+    return {
+        "suite": suite_name,
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "cases": [
+            {
+                "id": case_id,
+                "suite": suite_name,
+                "category": "Functional Testing",
+                "name": f"Suite result file unavailable ({module})",
+                "module": module,
+                "status": "FAIL",
+                "duration_ms": 0.0,
+                "details": reason[:300],
+            }
+        ],
+    }
+
+
+def load_suite_safe(path: Path, suite_name: str, case_id: str) -> dict:
+    if not path.exists():
+        return _missing_suite(suite_name, case_id, path.name, f"Missing result file: {path.name} (suite crashed or was skipped)")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or "cases" not in data:
+            return _missing_suite(suite_name, case_id, path.name, f"Invalid JSON structure in {path.name}")
+        return data
+    except Exception as exc:
+        return _missing_suite(suite_name, case_id, path.name, f"Failed to parse {path.name}: {exc}")
+
+
 def load_vitest_json(path: Path) -> dict:
-    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not path.exists():
+        return _missing_suite("Frontend Unit (Vitest)", "FE-MISSING", path.name, f"Missing result file: {path.name} (suite crashed or was skipped)")
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return _missing_suite("Frontend Unit (Vitest)", "FE-MISSING", path.name, f"Failed to parse {path.name}: {exc}")
     cases = []
     idx = 0
     for file_res in raw.get("testResults", []):
@@ -286,6 +324,51 @@ def make_load_workbook(load_data: dict, generated_at: str):
     return out
 
 
+def load_load_safe(path: Path) -> dict:
+    vus = int(os.environ.get("LOAD_VUS", "300"))
+    dur = int(os.environ.get("LOAD_DURATION_SECONDS", "60"))
+    suite_name = f"Load Test ({vus} VUs / {dur}s)"
+    fallback = {
+        "suite": suite_name,
+        "virtual_users": vus,
+        "duration_seconds": 0.0,
+        "total_requests": 0,
+        "errors": 1,
+        "success_rate": 0.0,
+        "error_rate": 100.0,
+        "rps": 0.0,
+        "latency_ms": {"min": 0.0, "avg": 0.0, "p50": 0.0, "p95": 0.0, "p99": 0.0, "max": 0.0},
+        "endpoints": [],
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "cases": [
+            {
+                "id": "LOAD-MISSING",
+                "suite": suite_name,
+                "category": "Baseline / Load Testing",
+                "name": "Load test telemetry unavailable",
+                "module": "qa/load/baseline_load_test.py",
+                "status": "FAIL",
+                "duration_ms": 0.0,
+                "details": "",
+            }
+        ],
+    }
+    if not path.exists():
+        fallback["cases"][0]["details"] = f"Missing result file: {path.name} (suite crashed or was skipped)"
+        return fallback
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or "latency_ms" not in data or "cases" not in data:
+            fallback["cases"][0]["details"] = f"Invalid JSON structure in {path.name}"
+            return fallback
+        return data
+    except Exception as exc:
+        fallback["cases"][0]["details"] = f"Failed to parse {path.name}: {exc}"
+        return fallback
+
+
 def render_details_block(heading: str, cases: list[dict]) -> str:
     lines = [
         f"<details><summary><strong>{heading}</strong></summary>",
@@ -296,6 +379,9 @@ def render_details_block(heading: str, cases: list[dict]) -> str:
     for c in cases:
         badge = "✅ PASS" if c["status"] == "PASS" else "❌ FAIL"
         safe_name = str(c["name"]).replace("|", "/")
+        if c["status"] != "PASS" and c.get("details"):
+            safe_detail = str(c["details"]).replace("|", "/").replace("\n", " ")[:180]
+            safe_name = f"{safe_name} — _{safe_detail}_"
         lines.append(f"| `{c['id']}` | {c['category']} | {safe_name} | {badge} | {c['duration_ms']}ms |")
     lines.append("")
     lines.append("</details>")
@@ -303,13 +389,17 @@ def render_details_block(heading: str, cases: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def _pct(passed: int, total: int) -> int:
+    return round((passed / total) * 100) if total else 0
+
+
 def main() -> int:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    be = json.loads((RESULTS_DIR / "backend_pytest.json").read_text(encoding="utf-8"))
+    be = load_suite_safe(RESULTS_DIR / "backend_pytest.json", "Backend (Pytest + FastAPI)", "BE-MISSING")
     fe = load_vitest_json(RESULTS_DIR / "frontend_vitest.json")
-    web = json.loads((RESULTS_DIR / "web_selenium.json").read_text(encoding="utf-8"))
-    mob = json.loads((RESULTS_DIR / "mobile_appium.json").read_text(encoding="utf-8"))
-    load_data = json.loads((RESULTS_DIR / "load_test.json").read_text(encoding="utf-8"))
+    web = load_suite_safe(RESULTS_DIR / "web_selenium.json", "Web E2E (Selenium Chrome)", "WEB-MISSING")
+    mob = load_suite_safe(RESULTS_DIR / "mobile_appium.json", "Mobile E2E & Appium (Node.js)", "MOB-MISSING")
+    load_data = load_load_safe(RESULTS_DIR / "load_test.json")
 
     all_suites = [be, fe, web, mob, load_data]
     all_cases = be["cases"] + fe["cases"] + web["cases"] + mob["cases"] + load_data["cases"]
@@ -334,34 +424,50 @@ def main() -> int:
         cf = len(subset) - cp
         cpct = f"{round((cp/len(subset))*100,1)}%" if subset else "0%"
         cat_rows.append([cat, len(subset), cp, cf, cpct, "PASS" if cf == 0 else "FAIL"])
-    cat_rows.append(["Total Live Executed", total, passed, failed, f"{round((passed/total)*100,1)}%", "PASS" if failed == 0 else "FAIL"])
+    cat_rows.append(["Total Live Executed", total, passed, failed, f"{round((passed/total)*100,1) if total else 0}%", "PASS" if failed == 0 else "FAIL"])
 
     make_master_workbook(all_suites, all_cases, load_data, cat_rows, deploy_status, generated_at)
     make_suite_workbook("SerenePulse_Web_E2E_Analysis_Report.xlsx", "SerenePulse — Web Selenium E2E Analysis Report", web, generated_at)
     make_suite_workbook("SerenePulse_Mobile_Appium_Report.xlsx", "SerenePulse — Mobile Appium & API E2E Report", mob, generated_at)
     make_load_workbook(load_data, generated_at)
 
+    failed_cases = [c for c in all_cases if c["status"] != "PASS"]
     lat = load_data["latency_ms"]
     md = [
         "# SerenePulse — Automated QA & 4 Separate Deliverable Reports",
         "",
         f"**Deployable Status:** **`{deploy_status}`** &nbsp;|&nbsp; **Total Executed:** `{total}` &nbsp;|&nbsp; **Passed:** `{passed}` &nbsp;|&nbsp; **Failed:** `{failed}`",
         "",
+    ]
+    if failed_cases:
+        md += [
+            "## Failed Test Diagnostics",
+            "",
+            "| ID | Suite | Test Case | Error Details |",
+            "| --- | --- | --- | --- |",
+        ]
+        for c in failed_cases[:50]:
+            sname = str(c["name"]).replace("|", "/").replace("\n", " ")
+            sdet = str(c.get("details", "")).replace("|", "/").replace("\n", " ")[:240]
+            md.append(f"| `{c['id']}` | {c['suite']} | {sname} | {sdet} |")
+        md.append("")
+
+    md += [
         "## 4 Separate Reports Generated (Downloadable Individually Below in Artifacts)",
         "",
         "| # | Report Name | Artifact / File | Total | Passed | Failed | Pass Rate |",
         "| :---: | --- | --- | :---: | :---: | :---: | :---: |",
-        f"| 1 | **Master Consolidated QA Report** | `1-SerenePulse-Master-QA-Report` (`SerenePulse_Master_QA_Report.xlsx`) | {total} | {passed} | {failed} | {'✅' if failed==0 else '❌'} {round((passed/total)*100)}% |",
-        f"| 2 | **Web Selenium E2E Analysis Report** | `2-SerenePulse-Web-E2E-Report` (`SerenePulse_Web_E2E_Analysis_Report.xlsx`) | {web['total']} | {web['passed']} | {web['failed']} | {'✅' if web['failed']==0 else '❌'} {round((web['passed']/web['total'])*100)}% |",
-        f"| 3 | **Mobile Appium & API E2E Report** | `3-SerenePulse-Mobile-Appium-Report` (`SerenePulse_Mobile_Appium_Report.xlsx`) | {mob['total']} | {mob['passed']} | {mob['failed']} | {'✅' if mob['failed']==0 else '❌'} {round((mob['passed']/mob['total'])*100)}% |",
-        f"| 4 | **Baseline Load Test Report (300 VUs · 60s)** | `4-SerenePulse-Baseline-Load-Report` (`SerenePulse_Baseline_Load_Report.xlsx`) | {load_data['total']} | {load_data['passed']} | {load_data['failed']} | {'✅' if load_data['failed']==0 else '❌'} {round((load_data['passed']/load_data['total'])*100)}% |",
+        f"| 1 | **Master Consolidated QA Report** | `1-SerenePulse-Master-QA-Report` (`SerenePulse_Master_QA_Report.xlsx`) | {total} | {passed} | {failed} | {'✅' if failed==0 else '❌'} {_pct(passed, total)}% |",
+        f"| 2 | **Web Selenium E2E Analysis Report** | `2-SerenePulse-Web-E2E-Report` (`SerenePulse_Web_E2E_Analysis_Report.xlsx`) | {web['total']} | {web['passed']} | {web['failed']} | {'✅' if web['failed']==0 else '❌'} {_pct(web['passed'], web['total'])}% |",
+        f"| 3 | **Mobile Appium & API E2E Report** | `3-SerenePulse-Mobile-Appium-Report` (`SerenePulse_Mobile_Appium_Report.xlsx`) | {mob['total']} | {mob['passed']} | {mob['failed']} | {'✅' if mob['failed']==0 else '❌'} {_pct(mob['passed'], mob['total'])}% |",
+        f"| 4 | **Baseline Load Test Report (300 VUs · 60s)** | `4-SerenePulse-Baseline-Load-Report` (`SerenePulse_Baseline_Load_Report.xlsx`) | {load_data['total']} | {load_data['passed']} | {load_data['failed']} | {'✅' if load_data['failed']==0 else '❌'} {_pct(load_data['passed'], load_data['total'])}% |",
         "",
         "## Category Breakdown",
         "",
         "| Test Category | Total | Passed | Failed | Status |",
         "| --- | :---: | :---: | :---: | :---: |",
     ]
-    for cat_name, t, p, f, _pct, st in cat_rows:
+    for cat_name, t, p, f, _cat_pct, st in cat_rows:
         md.append(f"| **{cat_name}** | {t} | {p} | {f} | {'✅' if st=='PASS' else '❌'} {st} |")
 
     md += [

@@ -248,72 +248,72 @@
 
 | ID | Category | Test Case | Status | Time |
 | --- | --- | --- | :---: | ---: |
-| `WEB-001` | UI/UX Testing | Landing page loads with non-empty title | ✅ PASS | 27.9ms |
-| `WEB-002` | UI/UX Testing | Landing hero heading displays SerenePulse value proposition | ✅ PASS | 12.8ms |
-| `WEB-003` | UI/UX Testing | Hero gradient text uses background-clip text (no solid box bug) | ✅ PASS | 3.5ms |
-| `WEB-004` | UI/UX Testing | Sticky top navbar contains Benefits, Features, How it works, Privacy links | ✅ PASS | 40.9ms |
-| `WEB-005` | UI/UX Testing | Landing page displays Benefits section | ✅ PASS | 13.0ms |
-| `WEB-006` | UI/UX Testing | Landing page displays all 6 feature cards | ✅ PASS | 11.0ms |
-| `WEB-007` | UI/UX Testing | Landing page displays 3-step How It Works section | ✅ PASS | 21.7ms |
-| `WEB-008` | UI/UX Testing | Landing page displays Privacy CTA section | ✅ PASS | 12.9ms |
-| `WEB-009` | UI/UX Testing | Footer renders security highlights and medical disclaimer | ✅ PASS | 25.9ms |
-| `WEB-010` | UI/UX Testing | Landing page has favicon link configured | ✅ PASS | 11.1ms |
-| `WEB-011` | UI/UX Testing | Landing page zero horizontal overflow at desktop 1440x900 | ✅ PASS | 3.3ms |
-| `WEB-012` | UI/UX Testing | Landing page zero horizontal overflow at tablet 768x1024 | ✅ PASS | 246.5ms |
-| `WEB-013` | UI/UX Testing | Landing page responsive mobile menu toggle works at 390x844 | ✅ PASS | 745.0ms |
-| `WEB-014` | UI/UX Testing | Landing CTA 'Start Tracking Free' navigates to /register | ✅ PASS | 53.7ms |
-| `WEB-015` | Validation & Security | Unauthenticated access to /dashboard redirects to /login | ✅ PASS | 55.3ms |
-| `WEB-016` | Validation & Security | Unauthenticated access to /moods redirects to /login | ✅ PASS | 64.6ms |
-| `WEB-017` | Validation & Security | Unauthenticated access to /journals redirects to /login | ✅ PASS | 53.2ms |
-| `WEB-018` | Validation & Security | Unauthenticated access to /analytics redirects to /login | ✅ PASS | 69.9ms |
-| `WEB-019` | Validation & Security | Unauthenticated access to /settings redirects to /login | ✅ PASS | 51.5ms |
-| `WEB-020` | UI/UX Testing | Registration form renders name, email, password, confirm fields | ✅ PASS | 15.2ms |
-| `WEB-021` | Validation & Security | Registration rejects mismatched passwords inline | ✅ PASS | 226.9ms |
-| `WEB-022` | Validation & Security | Registration rejects weak password without digits | ✅ PASS | 286.7ms |
-| `WEB-023` | Functional Testing | Valid registration creates user and redirects to /dashboard | ✅ PASS | 836.8ms |
-| `WEB-024` | UI/UX Testing | Dashboard displays time-aware greeting with user first name | ✅ PASS | 7.8ms |
-| `WEB-025` | Functional Testing | Sidebar logout clears session and returns to /login | ✅ PASS | 56.1ms |
-| `WEB-026` | Validation & Security | Login shows error alert for invalid credentials | ✅ PASS | 796.5ms |
-| `WEB-027` | UI/UX Testing | Password visibility eye toggle switches input type | ✅ PASS | 88.0ms |
-| `WEB-028` | Functional Testing | Forgot password prepares development reset token preview | ✅ PASS | 158.1ms |
-| `WEB-029` | Functional Testing | Reset password updates password using single-use token | ✅ PASS | 686.4ms |
-| `WEB-030` | Functional Testing | Re-login succeeds with newly reset password | ✅ PASS | 695.4ms |
-| `WEB-031` | UI/UX Testing | Empty dashboard renders friendly onboarding state | ✅ PASS | 8.5ms |
-| `WEB-032` | UI/UX Testing | Quick Mood Check-In displays all 10 mood radio buttons | ✅ PASS | 12.5ms |
-| `WEB-033` | Functional Testing | Quick Mood Check-In saves mood and updates Dashboard KPIs | ✅ PASS | 666.1ms |
-| `WEB-034` | UI/UX Testing | Tracking Streak card shows 1 day streak after check-in | ✅ PASS | 17.8ms |
-| `WEB-035` | UI/UX Testing | Weekly Mood Overview Recharts SVG renders cleanly | ✅ PASS | 9.6ms |
-| `WEB-036` | UI/UX Testing | Mood Distribution donut renders full unclipped label 'Very Happy' | ✅ PASS | 5.5ms |
-| `WEB-037` | UI/UX Testing | Wellness Insights panel renders dynamic pattern insights | ✅ PASS | 4.4ms |
-| `WEB-038` | Functional Testing | Mood Log page lists previously saved quick mood entry | ✅ PASS | 517.4ms |
-| `WEB-039` | UI/UX Testing | Log Mood modal opens centered via document.body portal | ✅ PASS | 108.4ms |
-| `WEB-040` | Functional Testing | Create detailed mood with sleep, stress, tag, activity, and note | ✅ PASS | 435.1ms |
-| `WEB-041` | Validation & Security | Duplicate daily guard blocks second entry when unchecked | ✅ PASS | 696.5ms |
-| `WEB-042` | Functional Testing | Mood search box filters entries by note text | ✅ PASS | 610.4ms |
-| `WEB-043` | Functional Testing | Reset filters restores full mood list | ✅ PASS | 574.7ms |
-| `WEB-044` | Functional Testing | Mood dropdown filter narrows entries to Calm only | ✅ PASS | 921.0ms |
-| `WEB-045` | Functional Testing | Edit mood entry updates notes persistently | ✅ PASS | 803.9ms |
-| `WEB-046` | Functional Testing | Delete mood entry opens confirmation dialog and deletes record | ✅ PASS | 656.8ms |
-| `WEB-047` | UI/UX Testing | Mood Log zero horizontal overflow at desktop | ✅ PASS | 5.6ms |
-| `WEB-048` | UI/UX Testing | Journal empty state displays privacy message and New Entry CTA | ✅ PASS | 9.8ms |
-| `WEB-049` | Functional Testing | Create private journal entry linked to existing mood | ✅ PASS | 850.8ms |
-| `WEB-050` | UI/UX Testing | Journal card displays Private lock badge and linked mood pill | ✅ PASS | 17.5ms |
-| `WEB-051` | Functional Testing | Journal search matches title and body keywords | ✅ PASS | 1016.2ms |
-| `WEB-052` | Functional Testing | Edit journal entry updates title cleanly | ✅ PASS | 781.1ms |
-| `WEB-053` | Functional Testing | Delete journal entry removes it after confirmation dialog | ✅ PASS | 132.2ms |
-| `WEB-054` | UI/UX Testing | Analytics page renders Overview KPI cards | ✅ PASS | 517.5ms |
-| `WEB-055` | Functional Testing | Analytics granularity toggle switches Daily / Weekly / Monthly | ✅ PASS | 686.7ms |
-| `WEB-056` | Functional Testing | Analytics metric toggle switches Score (1-5) and Intensity (1-10) | ✅ PASS | 327.2ms |
-| `WEB-057` | Functional Testing | Analytics date range preset buttons (7d, 30d, 90d, All time) work | ✅ PASS | 772.3ms |
-| `WEB-058` | UI/UX Testing | Analytics renders Recharts SVG visualizations without errors | ✅ PASS | 7.8ms |
-| `WEB-059` | Functional Testing | Profile page updates display name and syncs sidebar | ✅ PASS | 623.2ms |
-| `WEB-060` | UI/UX Testing | Settings page renders Notifications, Privacy, Export, Delete sections | ✅ PASS | 13.1ms |
-| `WEB-061` | Functional Testing | Privacy toggle switch persists preferences to backend | ✅ PASS | 600.8ms |
-| `WEB-062` | Functional Testing | Export JSON button triggers personal data export without error | ✅ PASS | 761.7ms |
-| `WEB-063` | Validation & Security | Delete Account confirm button stays disabled without 'DELETE' | ✅ PASS | 781.4ms |
-| `WEB-064` | Functional Testing | Permanent account deletion erases user and redirects to / | ✅ PASS | 869.2ms |
-| `WEB-065` | UI/UX Testing | Zero horizontal overflow across app mobile viewport 390x844 | ✅ PASS | 524.5ms |
-| `WEB-066` | UI/UX Testing | Zero uncaught severe browser console errors across E2E journey | ✅ PASS | 1.1ms |
+| `WEB-001` | UI/UX Testing | Landing page loads with non-empty title | ✅ PASS | 24.9ms |
+| `WEB-002` | UI/UX Testing | Landing hero heading displays SerenePulse value proposition | ✅ PASS | 13.5ms |
+| `WEB-003` | UI/UX Testing | Hero gradient text uses background-clip text (no solid box bug) | ✅ PASS | 5.2ms |
+| `WEB-004` | UI/UX Testing | Sticky top navbar contains Benefits, Features, How it works, Privacy links | ✅ PASS | 49.3ms |
+| `WEB-005` | UI/UX Testing | Landing page displays Benefits section | ✅ PASS | 12.8ms |
+| `WEB-006` | UI/UX Testing | Landing page displays all 6 feature cards | ✅ PASS | 13.1ms |
+| `WEB-007` | UI/UX Testing | Landing page displays 3-step How It Works section | ✅ PASS | 22.2ms |
+| `WEB-008` | UI/UX Testing | Landing page displays Privacy CTA section | ✅ PASS | 11.6ms |
+| `WEB-009` | UI/UX Testing | Footer renders security highlights and medical disclaimer | ✅ PASS | 22.0ms |
+| `WEB-010` | UI/UX Testing | Landing page has favicon link configured | ✅ PASS | 9.5ms |
+| `WEB-011` | UI/UX Testing | Landing page zero horizontal overflow at desktop 1440x900 | ✅ PASS | 2.9ms |
+| `WEB-012` | UI/UX Testing | Landing page zero horizontal overflow at tablet 768x1024 | ✅ PASS | 380.9ms |
+| `WEB-013` | UI/UX Testing | Landing page responsive mobile menu toggle works at 390x844 | ✅ PASS | 1128.7ms |
+| `WEB-014` | UI/UX Testing | Landing CTA 'Start Tracking Free' navigates to /register | ✅ PASS | 441.5ms |
+| `WEB-015` | Validation & Security | Unauthenticated access to /dashboard redirects to /login | ✅ PASS | 397.2ms |
+| `WEB-016` | Validation & Security | Unauthenticated access to /moods redirects to /login | ✅ PASS | 59.2ms |
+| `WEB-017` | Validation & Security | Unauthenticated access to /journals redirects to /login | ✅ PASS | 55.4ms |
+| `WEB-018` | Validation & Security | Unauthenticated access to /analytics redirects to /login | ✅ PASS | 58.1ms |
+| `WEB-019` | Validation & Security | Unauthenticated access to /settings redirects to /login | ✅ PASS | 51.9ms |
+| `WEB-020` | UI/UX Testing | Registration form renders name, email, password, confirm fields | ✅ PASS | 15.0ms |
+| `WEB-021` | Validation & Security | Registration rejects mismatched passwords inline | ✅ PASS | 258.2ms |
+| `WEB-022` | Validation & Security | Registration rejects weak password without digits | ✅ PASS | 267.1ms |
+| `WEB-023` | Functional Testing | Valid registration creates user and redirects to /dashboard | ✅ PASS | 933.4ms |
+| `WEB-024` | UI/UX Testing | Dashboard displays time-aware greeting with user first name | ✅ PASS | 11.8ms |
+| `WEB-025` | Functional Testing | Sidebar logout clears session and returns to /login | ✅ PASS | 453.8ms |
+| `WEB-026` | Validation & Security | Login shows error alert for invalid credentials | ✅ PASS | 717.9ms |
+| `WEB-027` | UI/UX Testing | Password visibility eye toggle switches input type | ✅ PASS | 104.0ms |
+| `WEB-028` | Functional Testing | Forgot password prepares development reset token preview | ✅ PASS | 639.7ms |
+| `WEB-029` | Functional Testing | Reset password updates password using single-use token | ✅ PASS | 702.5ms |
+| `WEB-030` | Functional Testing | Re-login succeeds with newly reset password | ✅ PASS | 665.5ms |
+| `WEB-031` | UI/UX Testing | Empty dashboard renders friendly onboarding state | ✅ PASS | 8.9ms |
+| `WEB-032` | UI/UX Testing | Quick Mood Check-In displays all 10 mood radio buttons | ✅ PASS | 9.0ms |
+| `WEB-033` | Functional Testing | Quick Mood Check-In saves mood and updates Dashboard KPIs | ✅ PASS | 817.0ms |
+| `WEB-034` | UI/UX Testing | Tracking Streak card shows 1 day streak after check-in | ✅ PASS | 123.2ms |
+| `WEB-035` | UI/UX Testing | Weekly Mood Overview Recharts SVG renders cleanly | ✅ PASS | 10.1ms |
+| `WEB-036` | UI/UX Testing | Mood Distribution donut renders full unclipped label 'Very Happy' | ✅ PASS | 8.9ms |
+| `WEB-037` | UI/UX Testing | Wellness Insights panel renders dynamic pattern insights | ✅ PASS | 8.2ms |
+| `WEB-038` | Functional Testing | Mood Log page lists previously saved quick mood entry | ✅ PASS | 6.9ms |
+| `WEB-039` | UI/UX Testing | Log Mood modal opens centered via document.body portal | ✅ PASS | 455.3ms |
+| `WEB-040` | Functional Testing | Create detailed mood with sleep, stress, tag, activity, and note | ✅ PASS | 1331.5ms |
+| `WEB-041` | Validation & Security | Duplicate daily guard blocks second entry when unchecked | ✅ PASS | 978.5ms |
+| `WEB-042` | Functional Testing | Mood search box filters entries by note text | ✅ PASS | 584.6ms |
+| `WEB-043` | Functional Testing | Reset filters restores full mood list | ✅ PASS | 580.1ms |
+| `WEB-044` | Functional Testing | Mood dropdown filter narrows entries to Calm only | ✅ PASS | 103.4ms |
+| `WEB-045` | Functional Testing | Edit mood entry updates notes persistently | ✅ PASS | 578.0ms |
+| `WEB-046` | Functional Testing | Delete mood entry opens confirmation dialog and deletes record | ✅ PASS | 700.9ms |
+| `WEB-047` | UI/UX Testing | Mood Log zero horizontal overflow at desktop | ✅ PASS | 9.0ms |
+| `WEB-048` | UI/UX Testing | Journal empty state displays privacy message and New Entry CTA | ✅ PASS | 4.7ms |
+| `WEB-049` | Functional Testing | Create private journal entry linked to existing mood | ✅ PASS | 921.2ms |
+| `WEB-050` | UI/UX Testing | Journal card displays Private lock badge and linked mood pill | ✅ PASS | 8.7ms |
+| `WEB-051` | Functional Testing | Journal search matches title and body keywords | ✅ PASS | 501.4ms |
+| `WEB-052` | Functional Testing | Edit journal entry updates title cleanly | ✅ PASS | 1012.4ms |
+| `WEB-053` | Functional Testing | Delete journal entry removes it after confirmation dialog | ✅ PASS | 440.7ms |
+| `WEB-054` | UI/UX Testing | Analytics page renders Overview KPI cards | ✅ PASS | 548.1ms |
+| `WEB-055` | Functional Testing | Analytics granularity toggle switches Daily / Weekly / Monthly | ✅ PASS | 1349.2ms |
+| `WEB-056` | Functional Testing | Analytics metric toggle switches Score (1-5) and Intensity (1-10) | ✅ PASS | 872.7ms |
+| `WEB-057` | Functional Testing | Analytics date range preset buttons (7d, 30d, 90d, All time) work | ✅ PASS | 975.1ms |
+| `WEB-058` | UI/UX Testing | Analytics renders Recharts SVG visualizations without errors | ✅ PASS | 8.6ms |
+| `WEB-059` | Functional Testing | Profile page updates display name and syncs sidebar | ✅ PASS | 480.7ms |
+| `WEB-060` | UI/UX Testing | Settings page renders Notifications, Privacy, Export, Delete sections | ✅ PASS | 11.8ms |
+| `WEB-061` | Functional Testing | Privacy toggle switch persists preferences to backend | ✅ PASS | 637.1ms |
+| `WEB-062` | Functional Testing | Export JSON button triggers personal data export without error | ✅ PASS | 494.4ms |
+| `WEB-063` | Validation & Security | Delete Account confirm button stays disabled without 'DELETE' | ✅ PASS | 556.5ms |
+| `WEB-064` | Functional Testing | Permanent account deletion erases user and redirects to / | ✅ PASS | 813.7ms |
+| `WEB-065` | UI/UX Testing | Zero horizontal overflow across app mobile viewport 390x844 | ✅ PASS | 740.8ms |
+| `WEB-066` | UI/UX Testing | Zero uncaught severe browser console errors across E2E journey | ✅ PASS | 1.0ms |
 
 </details>
 

@@ -18,10 +18,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -30,7 +30,7 @@ jobs:
             qa/requirements-qa.txt
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -53,21 +53,29 @@ jobs:
 
       - name: Suite 1A — Backend Unit, Validation, Security & API (Pytest)
         working-directory: backend
+        continue-on-error: true
         env:
           QA_PYTEST_JSON: ${{ github.workspace }}/qa/results/backend_pytest.json
         run: pytest -q
 
       - name: Suite 1B — Frontend Unit & Component Contracts (Vitest)
         working-directory: frontend
+        continue-on-error: true
         run: npx vitest run --reporter=json --outputFile=${{ github.workspace }}/qa/results/frontend_vitest.json
 
       - name: Suite 2 — Web E2E & UI/UX (Selenium Headless Chrome)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         run: python qa/selenium/test_web_e2e.py
 
       - name: Suite 3 — Mobile Appium & Live API E2E (Node.js)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         run: python qa/run_mobile_with_server.py
 
       - name: Suite 4 — Baseline Load Test (300 Concurrent VUs · 60s)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         env:
           LOAD_VUS: "300"
           LOAD_DURATION_SECONDS: "60"
@@ -79,7 +87,7 @@ jobs:
 
       - name: Upload Artifact 1 — Master Consolidated QA Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: 1-SerenePulse-Master-QA-Report
           path: qa/reports/SerenePulse_Master_QA_Report.xlsx
@@ -87,7 +95,7 @@ jobs:
 
       - name: Upload Artifact 2 — Web Selenium E2E Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: 2-SerenePulse-Web-E2E-Report
           path: qa/reports/SerenePulse_Web_E2E_Analysis_Report.xlsx
@@ -95,7 +103,7 @@ jobs:
 
       - name: Upload Artifact 3 — Mobile Appium & API E2E Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: 3-SerenePulse-Mobile-Appium-Report
           path: qa/reports/SerenePulse_Mobile_Appium_Report.xlsx
@@ -103,7 +111,7 @@ jobs:
 
       - name: Upload Artifact 4 — Baseline Load Test Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: 4-SerenePulse-Baseline-Load-Report
           path: qa/reports/SerenePulse_Baseline_Load_Report.xlsx

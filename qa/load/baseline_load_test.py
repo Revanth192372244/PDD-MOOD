@@ -198,20 +198,25 @@ async def run_load() -> int:
     RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
     tokens_file = str(RESULTS_PATH.parent / "_load_tokens.json")
 
-    proc = multiprocessing.Process(target=_server_worker, args=(port, tokens_file), daemon=True)
+    ctx = multiprocessing.get_context("spawn")
+    proc = ctx.Process(target=_server_worker, args=(port, tokens_file), daemon=True)
     proc.start()
 
     try:
         base_url = f"http://127.0.0.1:{port}"
-        deadline_boot = time.time() + 20.0
+        deadline_boot = time.time() + 25.0
+        booted = False
         async with httpx.AsyncClient(timeout=5.0) as probe:
             while time.time() < deadline_boot:
                 try:
                     if (await probe.get(f"{base_url}/api/health")).status_code == 200 and Path(tokens_file).exists():
+                        booted = True
                         break
                 except Exception:
                     pass
                 await asyncio.sleep(0.15)
+        if not booted:
+            raise RuntimeError("Load test server failed to start within 25s or tokens file missing.")
 
         pool_tokens = json.loads(Path(tokens_file).read_text(encoding="utf-8"))
         tokens = [pool_tokens[i % len(pool_tokens)] for i in range(VIRTUAL_USERS)]
