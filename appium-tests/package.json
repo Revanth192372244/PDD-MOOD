@@ -1,0 +1,12 @@
+{
+  "name": "serenepulse-appium-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dedicated Node.js Appium (Android UiAutomator2 & iOS XCUITest) + Live Mobile API E2E QA suite for SerenePulse",
+  "scripts": {
+    "test:mobile-ci": "node run-mobile-suite.js",
+    "test:android": "npx wdio run wdio.android.conf.js",
+    "test:ios": "npx wdio run wdio.ios.conf.js"
+  },
+  "devDependencies": {}
+}

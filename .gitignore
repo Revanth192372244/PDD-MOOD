@@ -51,3 +51,7 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Transient QA raw JSON outputs (Excel reports & workflow live in repo / CI artifacts)
+qa/results/
+.vite/

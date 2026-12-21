@@ -15,6 +15,8 @@ from app.core.database import db_manager
 from app.core.rate_limit import rate_limiter
 from app.main import app
 
+pytest_plugins = ["tests.qa_json_plugin"]
+
 
 def _normalize_dt(value: Any) -> Any:
     if isinstance(value, datetime):
